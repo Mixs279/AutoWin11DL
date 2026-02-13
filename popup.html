@@ -1,0 +1,89 @@
+<!-- This chrome extension is made with love by Mycho Famadico from Sagad High School | Chrome Extension Code: b817lA -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Auto Win11 Download</title>
+<style>
+    @font-face {font-family: 'Montserrat';src:url('font/MontserratAlternates-Regular.ttf')}
+    :root {--glass-bg: rgba(20, 20, 20, 0.6);--glass-border: rgba(255, 255, 255, 0.15);--accent-color: #3fa9f5;--accent-hover: #50bfff;--text-main: #ffffff;--text-sub: #b0b0b0;}
+    * {box-sizing: border-box;outline: none;}
+    body {font-family: 'Montserrat', system-ui, -apple-system, sans-serif;width: 390px;padding: 25px;margin: 0;color: var(--text-main);min-height: 370px;position: relative;overflow: hidden;}
+    body::before {content: "";position: fixed;top: 0; left: 0; right: 0; bottom: 0;background: url('https://4kwallpapers.com/images/wallpapers/windows-11-minimal-windows-logo-5k-8k-2048x2048-7381.png') center/cover no-repeat;filter: blur(1.5px) brightness(1.0); transform: scale(1.0);z-index: -1;}
+    h1 {font-size: 22px;font-weight: 300;margin: 0 0 15px;letter-spacing: 0.5px;text-shadow: 0 2px 4px rgba(0,0,0,0.5);}
+    p {font-size: 13px;line-height: 1.6;color: var(--text-sub);margin: 0 0 25px;font-weight: 400;text-shadow: 0 1px 2px rgba(0,0,0,0.8);}
+    label {font-size: 12px;font-weight: 600;text-transform: uppercase;letter-spacing: 1px;color: var(--accent-color);margin-bottom: 8px;display: block;padding-left: 4px;}
+    select {appearance: none;width: 100%;padding: 12px 16px;margin-top: 0;margin-bottom: 24px;font-size: 14px;color: white;background-color: var(--glass-bg);border: 1px solid var(--glass-border);border-radius: 12px;backdrop-filter: blur(10px);box-shadow: 0 4px 15px rgba(0,0,0,0.2);cursor: pointer;transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat: no-repeat;background-position: right 15px center;}
+    select:hover {background-color: rgba(40, 40, 40, 0.8);border-color: rgba(255,255,255,0.3);}
+    select:focus {border-color: var(--accent-color);box-shadow: 0 0 20px rgba(63, 169, 245, 0.15), inset 0 0 10px rgba(0,0,0,0.2);background-color: rgba(0, 0, 0, 0.8);background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%233fa9f5' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 4.86l-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z'/%3E%3C/svg%3E");}
+    select.open {border-color: var(--accent-color);box-shadow: 0 0 20px rgba(63, 169, 245, 0.15), inset 0 0 10px rgba(0,0,0,0.2);background-color: rgba(0, 0, 0, 0.8);background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%233fa9f5' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 4.86l-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z'/%3E%3C/svg%3E");}
+    select option {background-color: #222;color: white;padding: 10px;}
+    button#downloadBtn {width: 100%;padding: 14px;margin-top: 10px;font-size: 15px;font-weight: 600;color: #fff;background: linear-gradient(135deg, var(--accent-color) 0%, #0060df 100%);border: none;border-radius: 12px;cursor: pointer;box-shadow: 0 10px 20px -5px rgba(0, 96, 223, 0.5);position: relative;overflow: hidden;transition: all 0.3s ease;}
+    button#downloadBtn::before {content: '';position: absolute;top: 0; left: -100%;width: 100%;height: 100%;background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);transition: 0.5s;}
+    button#downloadBtn:hover {transform: translateY(-2px);box-shadow: 0 15px 25px -5px rgba(0, 96, 223, 0.6);}
+    button#downloadBtn:hover::before {left: 100%;}
+    button#downloadBtn:active {transform: scale(0.98);box-shadow: 0 5px 10px rgba(0,0,0,0.3);}
+    @keyframes slideIn {0% { opacity: 0; transform: translateY(20px) scale(0.95); }100% { opacity: 1; transform: translateY(0) scale(1); }}
+    body > * {animation: slideIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;}
+    h1 { animation-delay: 0.1s; opacity: 0; }
+    p { animation-delay: 0.2s; opacity: 0; }
+    label { animation-delay: 0.3s; opacity: 0; }
+    select { animation-delay: 0.4s; opacity: 0; }
+    button { animation-delay: 0.5s; opacity: 0; }
+</style>
+  </head>
+  <body>
+    <h1>Auto Win 11 Download</h1>
+    <p>Choose a language, then click the download button. The extension would open Microsoft download page to auto-select edition and language. The extension stops once the download is made.</p>
+
+    <label for="languageSelect">Language</label>
+    <select id="languageSelect">
+      <option value="">Select a language</option>
+      <option>Arabic</option>
+      <option>Brazilian Portuguese</option>
+      <option>Bulgarian</option>
+      <option>Chinese Simplified</option>
+      <option>Chinese Traditional</option>
+      <option>Croatian</option>
+      <option>Czech</option>
+      <option>Danish</option>
+      <option>Dutch</option>
+      <option>English (United States)</option>
+      <option>English International</option>
+      <option>Estonian</option>
+      <option>Finnish</option>
+      <option>French</option>
+      <option>French Canadian</option>
+      <option>German</option>
+      <option>Greek</option>
+      <option>Hebrew</option>
+      <option>Hungarian</option>
+      <option>Italian</option>
+      <option>Japanese</option>
+      <option>Korean</option>
+      <option>Latvian</option>
+      <option>Lithuanian</option>
+      <option>Norwegian</option>
+      <option>Polish</option>
+      <option>Portuguese</option>
+      <option>Romanian</option>
+      <option>Russian</option>
+      <option>Serbian Latin</option>
+      <option>Slovak</option>
+      <option>Slovenian</option>
+      <option>Spanish</option>
+      <option>Spanish (Mexico)</option>
+      <option>Swedish</option>
+      <option>Thai</option>
+      <option>Turkish</option>
+      <option>Ukrainian</option>
+    </select>
+
+    <button id="downloadBtn">Download Windows 11</button>
+
+    <div style="text-align:center;margin-top:25px;font-size:12px;color:var(--text-sub);">Made with 💖 by Mycho Famadico</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
